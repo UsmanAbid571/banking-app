@@ -1,15 +1,23 @@
-import { Geist, Geist_Mono } from "next/font/google"
-
+import { Inter, IBM_Plex_Serif } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+import { Metadata } from "next";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'})
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
-const fontMono = Geist_Mono({
+const ibmPlexSerif = IBM_Plex_Serif({
   subsets: ["latin"],
-  variable: "--font-mono",
+  weight: ["400", "700"],
+  variable: "--font-ibm-plex-serif",
 })
+
+export const metadata:Metadata={
+  title: "Horizon",
+  description: "Horizon is a modern banking platform that provides a seamless and secure banking experience for individuals and businesses. With Horizon, you can manage your finances, make payments, and access a range of financial services all in one place.",
+  icons: {
+    icon: "/icons/logo.svg",
+  },
+};
 
 export default function RootLayout({
   children,
@@ -20,7 +28,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", geist.variable)}
+      className={`${inter.variable} ${ibmPlexSerif.variable} `}
     >
       <body>
         <ThemeProvider>{children}</ThemeProvider>
