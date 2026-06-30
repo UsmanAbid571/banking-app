@@ -3,6 +3,7 @@ import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Metadata } from "next";
 
+
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 const ibmPlexSerif = IBM_Plex_Serif({
@@ -24,6 +25,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+ 
   return (
     <html
       lang="en"
@@ -31,7 +33,9 @@ export default function RootLayout({
       className={`${inter.variable} ${ibmPlexSerif.variable} `}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          {children}
+          </ThemeProvider>
       </body>
     </html>
   )
