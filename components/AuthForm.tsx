@@ -1,11 +1,11 @@
 'use client'
 import { useForm } from "react-hook-form"
-import z from "zod"
+import {z} from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { authFormSchema } from "@/lib/utils";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { signUp } from "@/lib/actions/user.action";
+import { signIn, signUp } from "@/lib/actions/user.action";
 import Link from "next/link";
 import Image from "next/image";
 import CustomInput from "./CustomInput";

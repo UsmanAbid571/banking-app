@@ -1,6 +1,6 @@
 import { authFormSchema } from "@/lib/utils"
 import { Control, Controller, FieldPath } from "react-hook-form"
-import z from "zod"
+import {z} from "zod"
 import { Field, FieldError, FieldGroup, FieldLabel } from "./ui/field"
 import { Input } from "./ui/input"
 
@@ -25,6 +25,7 @@ const CustomInput = ({ control, name, label, placeholder }: CustomInput) => {
                   </FieldLabel>
                   <Input
                     {...field}
+                    value={field.value ?? ""}
                     id={`form-rhf-demo-${name}`}
                     aria-invalid={fieldState.invalid}
                     placeholder={placeholder}

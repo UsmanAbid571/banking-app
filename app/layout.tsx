@@ -33,9 +33,9 @@ export default function RootLayout({
       className={`${inter.variable} ${ibmPlexSerif.variable} `}
     >
       <body>
-        <ThemeProvider>
+        {/* <ThemeProvider> */}
           {children}
-          </ThemeProvider>
+          {/* </ThemeProvider> */}
       </body>
     </html>
   )
